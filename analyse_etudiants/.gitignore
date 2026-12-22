@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+sorties/
+.pytest_cache/
+.pypirc
+.obsidian
+.env
