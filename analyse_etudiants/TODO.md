@@ -4,9 +4,9 @@ Cochez les cases au fur et à mesure.
 Chaque point renvoie à un objectif du cours (OS). L'énoncé détaille les consignes.
 
 ## Jalon 0 — Organisation
-- [ ] Dépôt GitHub créé (un seul par binôme, votre collègue ajouté comme collaborateur) et premier commit
-- [ ] Environnement virtuel `.venv` créé et activé
-- [ ] `python -m pip install -e .` puis `python -m pip install pandas pytest` (Pandas n'est pas encore déclaré dans `pyproject.toml` : vous le corrigerez au jalon 6)
+- [x] Dépôt GitHub créé (un seul par binôme, votre collègue ajouté comme collaborateur) et premier commit
+- [x] Environnement virtuel `.venv` créé et activé
+- [x] `python -m pip install -e .` puis `python -m pip install pandas pytest` (Pandas n'est pas encore déclaré dans `pyproject.toml` : vous le corrigerez au jalon 6)
 
 ## Jalon 1 — Lire et décomposer le code (OS1)
 - [ ] Lancer `python -m analyse_etudiants.principal`, lire le rapport global, comparer avec l'énoncé

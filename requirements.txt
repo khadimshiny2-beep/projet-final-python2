@@ -1,0 +1,10 @@
+-e git+https://github.com/khadimshiny2-beep/projet-final-python2.git@68adc83f62a1c56cbb2b7158defe09ff6c1a9aa3#egg=analyse_etudiants&subdirectory=analyse_etudiants
+iniconfig==2.3.1
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.2
+pluggy==1.7.0
+Pygments==2.21.1
+pytest==9.2.0
+python-dateutil==4.0.0
+tzdata==2026.6
