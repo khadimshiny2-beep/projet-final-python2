@@ -6,6 +6,29 @@ from .analyse import est_valide, notes_evaluees, resume_cours, resume_etudiants
 from .chargement import charger_cours, charger_etudiants, charger_notes
 
 
+def ecrire_texte(chemin, texte):
+    """Écrit le texte dans le fichier chemin, en créant le dossier parent si besoin."""
+    dossier = os.path.dirname(chemin)
+    if dossier:
+        os.makedirs(dossier, exist_ok=True)
+    with open(chemin, "w", encoding="utf-8") as fichier:
+        fichier.write(texte)
+
+
+def formater_rapport_etudiant(ligne):
+    """Fabrique le texte du rapport d'un étudiant à partir d'une ligne de resume_etudiants."""
+    texte = "RAPPORT DE " + ligne["nom_complet"] + "\n"
+    texte += "Matricule           : " + ligne["matricule"] + "\n"
+    texte += "Cohorte             : " + ligne["cohorte"] + "\n"
+    texte += "Cours évalués       : " + str(int(ligne["nb_cours"])) + "\n"
+    texte += "Cours validés       : " + str(int(ligne["nb_valides"])) + "\n"
+    if ligne["nb_cours"] == 0:
+        texte += "Moyenne générale    : n/a\n"
+    else:
+        texte += "Moyenne générale    : " + format(ligne["moyenne"], ".2f") + "\n"
+    return texte
+
+
 def executer(dossier_donnees, dossier_sortie):
     # chargement
     etudiants = charger_etudiants(dossier_donnees)
@@ -62,17 +85,8 @@ def executer(dossier_donnees, dossier_sortie):
     os.makedirs(os.path.join(dossier_sortie, "etudiants"), exist_ok=True)
     table_resume = resume_etudiants(notes, etudiants, cours)
     for _, ligne in table_resume.iterrows():
-        texte = "RAPPORT DE " + ligne["nom_complet"] + "\n"
-        texte += "Matricule           : " + ligne["matricule"] + "\n"
-        texte += "Cohorte             : " + ligne["cohorte"] + "\n"
-        texte += "Cours évalués       : " + str(int(ligne["nb_cours"])) + "\n"
-        texte += "Cours validés       : " + str(int(ligne["nb_valides"])) + "\n"
-        if ligne["nb_cours"] == 0:
-            texte += "Moyenne générale    : n/a\n"
-        else:
-            texte += "Moyenne générale    : " + format(ligne["moyenne"], ".2f") + "\n"
-        fichier = open(os.path.join(dossier_sortie, "etudiants", ligne["matricule"] + ".txt"), "w", encoding="utf-8")
-        fichier.write(texte)
-        fichier.close()
+        texte = formater_rapport_etudiant(ligne)
+        chemin = os.path.join(dossier_sortie, "etudiants", ligne["matricule"] + ".txt")
+        ecrire_texte(chemin, texte)
 
     print("Rapports écrits dans", dossier_sortie)

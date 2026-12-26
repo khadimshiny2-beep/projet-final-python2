@@ -46,13 +46,13 @@ Le dépôt vient d'A (jalon 0). Sur **ma machine** — l'énoncé appelle ça ja
 ⏳ **Après le dépôt d'A (jalon 0) et mon pré-requis ci-dessus.**
 
 - [ ] Lancer `python -m analyse_etudiants.principal`, lire `sorties/rapport_global.txt`, comparer aux valeurs de référence et **noter les écarts** → **les transmettre à A** (il en a besoin au jalon 4)
-- [ ] Copier `sorties/` en `sorties_avant/` **avant toute modification**
-- [ ] Lire `executer` dans `rapport.py` et repérer les 4 métiers : charger / calculer / formater le texte / écrire les fichiers
+- [x] Copier `sorties/` en `sorties_avant/` **avant toute modification**
+- [x] Lire `executer` dans `rapport.py` et repérer les 4 métiers : charger / calculer / formater le texte / écrire les fichiers
 - [ ] Créer `resume_global` (`analyse.py`) : dictionnaire `nb_etudiants`, `nb_cours`, `nb_notes`, `nb_evalues`, `moyenne`, `taux_reussite`
 - [ ] Créer `formater_rapport_global` (`rapport.py`)
 - [ ] Créer `formater_rapport_cours` (`rapport.py`, cas du cours sans note : `n/a`)
-- [ ] Créer `formater_rapport_etudiant` (`rapport.py`)
-- [ ] Créer `ecrire_texte` avec `os.makedirs(..., exist_ok=True)` et `open`
+- [x] Créer `formater_rapport_etudiant` (`rapport.py`)
+- [x] Créer `ecrire_texte` avec `os.makedirs(..., exist_ok=True)` et `open`
 - [ ] Créer `generer_rapports` : appelle les fonctions ci-dessus, écrit tous les fichiers, retourne `{"global": 1, "cours": 7, "etudiants": 40}`
 - [ ] Après **chaque** fonction : relancer et comparer avec `sorties_avant/`
 - [ ] Réduire `executer` à : charger les 3 tables → appeler `generer_rapports` → afficher un message (plus de calcul ni de texte dedans)
