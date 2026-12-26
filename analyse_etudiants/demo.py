@@ -13,5 +13,5 @@ else:
     print(f"Étudiants : {len(etudiants)}")
     print(f"Cours : {len(cours)}")
     print(f"Notes : {len(notes)}")
-    print(f"Moyenne générale : {evaluees['note_finale'].mean():.
+    print(f"Moyenne générale : {evaluees['note_finale'].mean():.2f}")
     print(f"Taux de réussite : {taux_reussite(evaluees['note_finale']):.2f} %")
