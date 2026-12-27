@@ -45,7 +45,7 @@ Le dépôt vient d'A (jalon 0). Sur **ma machine** — l'énoncé appelle ça ja
 
 ⏳ **Après le dépôt d'A (jalon 0) et mon pré-requis ci-dessus.**
 
-- [ ] Lancer `python -m analyse_etudiants.principal`, lire `sorties/rapport_global.txt`, comparer aux valeurs de référence et **noter les écarts** → **les transmettre à A** (il en a besoin au jalon 4)
+- [x] Lancer `python -m analyse_etudiants.principal`, lire `sorties/rapport_global.txt`, comparer aux valeurs de référence et **noter les écarts** → **les transmettre à A** (il en a besoin au jalon 4) — écarts détaillés dans `HANDOFF_jalon1_vers_A.md`
 - [x] Copier `sorties/` en `sorties_avant/` **avant toute modification**
 - [x] Lire `executer` dans `rapport.py` et repérer les 4 métiers : charger / calculer / formater le texte / écrire les fichiers
 - [x] Créer `resume_global` (`analyse.py`) : dictionnaire `nb_etudiants`, `nb_cours`, `nb_notes`, `nb_evalues`, `moyenne`, `taux_reussite`
