@@ -24,6 +24,19 @@ def notes_evaluees(notes):
     return notes.dropna(subset=["note_finale"])
 
 
+def resume_global(notes, etudiants, cours):
+    """Calcule les indicateurs globaux du bulletin (compteurs, moyenne, taux de réussite)."""
+    evaluees = notes_evaluees(notes)
+    return {
+        "nb_etudiants": len(etudiants),
+        "nb_cours": len(cours),
+        "nb_notes": len(notes),
+        "nb_evalues": len(evaluees),
+        "moyenne": evaluees["note_finale"].mean(),
+        "taux_reussite": taux_reussite(evaluees["note_finale"]),
+    }
+
+
 def resume_cours(notes, cours):
     resultats = []
     evaluees = notes_evaluees(notes)
