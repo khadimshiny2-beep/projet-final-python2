@@ -14,17 +14,17 @@ Membres : [Prénom A] [Nom A] (A) et [Prénom B] [Nom B] (B) — **date limite :
 
 ## Calendrier
 
-| Période | Jalon | Qui |
-|---|---|---|
-| 22 – 26 déc. | 0 — Organisation | A |
-| 22 – 26 déc. | 1 — Décomposition | **B (moi)** |
-| 27 – 29 déc. | 2 — API publique | A |
-| 27 – 29 déc. | 3 — Qualité du code | **B (moi)** |
-| 30 déc. – 1ᵉʳ jan. | 4 — Tests et défaut | A |
-| 2 – 4 jan. | 5 — Nouvelles fonctions | **B (moi)** |
-| 5 – 6 jan. | 6 — Métadonnées | A |
-| 7 jan. | 7 — Publication | **B (moi)** |
-| 8 jan. | Compte rendu PDF | A assemble, B relit |
+| Période            | Jalon                   | Qui                 |
+| ------------------ | ----------------------- | ------------------- |
+| 22 – 26 déc.       | 0 — Organisation        | A                   |
+| 22 – 26 déc.       | 1 — Décomposition       | **B (moi)**         |
+| 27 – 29 déc.       | 2 — API publique        | A                   |
+| 27 – 29 déc.       | 3 — Qualité du code     | **B (moi)**         |
+| 30 déc. – 1ᵉʳ jan. | 4 — Tests et défaut     | A                   |
+| 2 – 4 jan.         | 5 — Nouvelles fonctions | **B (moi)**         |
+| 5 – 6 jan.         | 6 — Métadonnées         | A                   |
+| 7 jan.             | 7 — Publication         | **B (moi)**         |
+| 8 jan.             | Compte rendu PDF        | A assemble, B relit |
 
 ---
 
@@ -69,8 +69,8 @@ Le dépôt vient d'A (jalon 0). Sur **ma machine** — l'énoncé appelle ça ja
 - [ ] **Validation des entrées** : `calculer_note_finale` (nombre, 0–20), `taux_reussite` (série non vide)
 - [ ] Messages d'erreur clairs dans le chargement : fichier absent, colonne manquante, sans plantage brutal
 - [ ] Vérifier : `calculer_note_finale(25)` et `taux_reussite` sur série vide lèvent une exception au message clair
-- [ ] Répondre : *pour une note de 25, faut-il lever `TypeError` ou `ValueError` ? Et pour la chaîne `"12"` ?*
-- [ ] Répondre : *pourquoi les annotations de types ne suffisent-elles pas à valider les entrées ?*
+- [ ] Répondre : _pour une note de 25, faut-il lever `TypeError` ou `ValueError` ? Et pour la chaîne `"12"` ?_
+- [ ] Répondre : _pourquoi les annotations de types ne suffisent-elles pas à valider les entrées ?_
 
 **Point de contrôle :** les deux exceptions lèvent un message clair ; docstrings, annotations et validation couvrent tout le code public.
 
@@ -101,7 +101,7 @@ Le dépôt vient d'A (jalon 0). Sur **ma machine** — l'énoncé appelle ça ja
 - [ ] Installer le package depuis TestPyPI **avec `--no-deps`**, puis Pandas/NumPy depuis le vrai PyPI
 - [ ] Copier `demo.py` + `donnees/` dans `validation/` et lancer `python demo.py`
 - [ ] Vérifier la sortie attendue : `40` / `7` / `196` / `Moyenne générale : 10.87` / `Taux de réussite : 60.62 %`
-- [ ] Répondre : *pourquoi valider dans un environnement vierge et depuis un autre dossier ? Que faire si on découvre une erreur après publication ?*
+- [ ] Répondre : _pourquoi valider dans un environnement vierge et depuis un autre dossier ? Que faire si on découvre une erreur après publication ?_
 
 **Point de contrôle :** page TestPyPI accessible, `demo.py` exécuté dans l'environnement vierge sans utiliser le dossier du projet.
 
@@ -129,5 +129,5 @@ Règle : avant le commit de fin de jalon d'A, je lis son code et je pose au moin
 ## Bonus (optionnel, si le temps reste)
 
 - [ ] Entrée de ligne de commande `analyse-etudiants` déclarée dans `pyproject.toml`
-  ⏳ **après le `pyproject.toml` d'A (jalon 6)** — se coordonner avec lui
-  (A fait la figure Matplotlib dans `sorties/figures/`)
+      ⏳ **après le `pyproject.toml` d'A (jalon 6)** — se coordonner avec lui
+      (A fait la figure Matplotlib dans `sorties/figures/`)
