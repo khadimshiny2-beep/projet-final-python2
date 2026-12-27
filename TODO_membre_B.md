@@ -48,14 +48,14 @@ Le dépôt vient d'A (jalon 0). Sur **ma machine** — l'énoncé appelle ça ja
 - [ ] Lancer `python -m analyse_etudiants.principal`, lire `sorties/rapport_global.txt`, comparer aux valeurs de référence et **noter les écarts** → **les transmettre à A** (il en a besoin au jalon 4)
 - [x] Copier `sorties/` en `sorties_avant/` **avant toute modification**
 - [x] Lire `executer` dans `rapport.py` et repérer les 4 métiers : charger / calculer / formater le texte / écrire les fichiers
-- [ ] Créer `resume_global` (`analyse.py`) : dictionnaire `nb_etudiants`, `nb_cours`, `nb_notes`, `nb_evalues`, `moyenne`, `taux_reussite`
-- [ ] Créer `formater_rapport_global` (`rapport.py`)
-- [ ] Créer `formater_rapport_cours` (`rapport.py`, cas du cours sans note : `n/a`)
+- [x] Créer `resume_global` (`analyse.py`) : dictionnaire `nb_etudiants`, `nb_cours`, `nb_notes`, `nb_evalues`, `moyenne`, `taux_reussite`
+- [x] Créer `formater_rapport_global` (`rapport.py`)
+- [x] Créer `formater_rapport_cours` (`rapport.py`, cas du cours sans note : `n/a`)
 - [x] Créer `formater_rapport_etudiant` (`rapport.py`)
 - [x] Créer `ecrire_texte` avec `os.makedirs(..., exist_ok=True)` et `open`
-- [ ] Créer `generer_rapports` : appelle les fonctions ci-dessus, écrit tous les fichiers, retourne `{"global": 1, "cours": 7, "etudiants": 40}`
-- [ ] Après **chaque** fonction : relancer et comparer avec `sorties_avant/`
-- [ ] Réduire `executer` à : charger les 3 tables → appeler `generer_rapports` → afficher un message (plus de calcul ni de texte dedans)
+- [x] Créer `generer_rapports` : appelle les fonctions ci-dessus, écrit tous les fichiers, retourne `{"global": 1, "cours": 7, "etudiants": 40}`
+- [x] Après **chaque** fonction : relancer et comparer avec `sorties_avant/`
+- [x] Réduire `executer` à : charger les 3 tables → appeler `generer_rapports` → afficher un message (plus de calcul ni de texte dedans)
 
 **Point de contrôle :** `sorties/` strictement identique à `sorties_avant/`, les 6 fonctions existent, `executer` n'est plus un seul bloc.
 **Handoff vers A :** lui transmettre les écarts notés sur le rapport global, puis commit du jalon.
