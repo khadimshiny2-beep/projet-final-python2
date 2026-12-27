@@ -13,6 +13,7 @@ def est_valide(note):
     return note > SEUIL_VALIDATION
 
 
+
 def taux_reussite(notes_finales):
     valides = sum(est_valide(note) for note in notes_finales)
     return 100 * valides / len(notes_finales)

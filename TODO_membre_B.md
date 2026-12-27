@@ -1,120 +1,133 @@
-# TODO — Membre B
+# TODO — Membre B — jalons 1, 3, 5, 7
 
-Répartition du travail du binôme — Projet de Programmation Python 2.
-Source : `repartition_taches_binome.pdf` (à rendre avec le compte rendu).
+**Alternance :** je fais les jalons **1, 3, 5, 7** ; A fait les **0, 2, 4, 6** (un jalon chacun, l'autre fait le suivant). Sur les jalons d'A, mon rôle est la relecture.
+Répartition du travail — Projet Python 2. Source : `repartition_taches_binome.pdf`.
 Membres : [Prénom A] [Nom A] (A) et [Prénom B] [Nom B] (B) — **date limite : 9 janvier 2027**.
 
 ## Règles communes
 
-- [x] Un seul dépôt GitHub, ≥ 5 commits au total, chacun **sous son propre nom**
-- [x] Relecture croisée à chaque jalon : lire le code de l'autre et poser au moins une question avant le commit
-- [ ] Savoir expliquer **toutes** les lignes du dépôt (y compris celles de A) à la soutenance
-- [ ] Jalons dans l'ordre : pas de jalon suivant tant que le point de contrôle n'est pas vert
+- [x] Un seul dépôt GitHub, ≥ 5 commits au total, chacun **sous son propre nom** (mes commits : jalons 1, 3, 5, 7)
+- [x] Relecture croisée à chaque jalon : avant le commit de fin de jalon de l'autre, lire son code et poser au moins une question
+- [ ] Savoir expliquer **toutes** les lignes du dépôt (y compris les jalons 0, 2, 4, 6 d'A) à la soutenance
+- [ ] Jalons dans l'ordre : chaque jalon commence **après** le commit du jalon précédent de l'autre
 - [ ] Interdits : modifier `donnees/`, versionner `.venv/`, `sorties/`, `dist/`, `.pypirc` ou le jeton TestPyPI
 
 ## Calendrier
 
-| Période | Jalons | Objectif |
+| Période | Jalon | Qui |
 |---|---|---|
-| 22 – 26 déc. | 0 et 1 | Dépôt, env. virtuel, décomposition du code |
-| 27 – 29 déc. | 2 et 3 | API publique, docstrings, annotations, validation |
-| 30 déc. – 1ᵉʳ jan. | 4 | Tests (≥ 8) et défaut du code |
-| 2 – 4 jan. | 5 | `resume_notes` et `meilleurs_etudiants` |
-| 5 – 6 jan. | 6 | `pyproject.toml`, README |
-| 7 jan. | 7 | Build, TestPyPI, environnement vierge |
-| 8 jan. | — | Compte rendu PDF + relecture croisée + formulaire |
+| 22 – 26 déc. | 0 — Organisation | A |
+| 22 – 26 déc. | 1 — Décomposition | **B (moi)** |
+| 27 – 29 déc. | 2 — API publique | A |
+| 27 – 29 déc. | 3 — Qualité du code | **B (moi)** |
+| 30 déc. – 1ᵉʳ jan. | 4 — Tests et défaut | A |
+| 2 – 4 jan. | 5 — Nouvelles fonctions | **B (moi)** |
+| 5 – 6 jan. | 6 — Métadonnées | A |
+| 7 jan. | 7 — Publication | **B (moi)** |
+| 8 jan. | Compte rendu PDF | A assemble, B relit |
 
 ---
 
-## Jalon 0 — Organisation
+## Pré-requis — mon environnement (avant le jalon 1)
+
+Le dépôt vient d'A (jalon 0). Sur **ma machine** — l'énoncé appelle ça jalon 0, c'est du matériel local, pas un jalon du projet :
 
 - [x] Créer et activer `.venv`
-- [ ] `python -m pip install -e .` puis `python -m pip install pandas pytest`
-- [ ] Lancer `python -m pytest` : les 3 tests fournis passent
-- [ ] Relire le commit initial poussé par A (`.venv/` bien dans `.gitignore`)
+- [x] `python -m pip install -e .` puis `python -m pip install pandas pytest`
+- [x] `python -m pytest` : les 3 tests fournis passent
+- [x] Relire le commit initial d'A (`.venv/` bien dans `.gitignore`)
 
-**Point de contrôle :** `.venv` ignoré par Git, premier commit présent, pytest vert.
+---
 
-## Jalon 1 — Lire et décomposer le code (OS1)
+# MES JALONS
 
-- [ ] Relire le rapport global d'A et refaire la comparaison avec les valeurs de référence de l'énoncé (deux lectures = moins d'oublis)
+## Jalon 1 — Lire et décomposer le code (moi)
+
+⏳ **Après le dépôt d'A (jalon 0) et mon pré-requis ci-dessus.**
+
+- [ ] Lancer `python -m analyse_etudiants.principal`, lire `sorties/rapport_global.txt`, comparer aux valeurs de référence et **noter les écarts** → **les transmettre à A** (il en a besoin au jalon 4)
+- [ ] Copier `sorties/` en `sorties_avant/` **avant toute modification**
+- [ ] Lire `executer` dans `rapport.py` et repérer les 4 métiers : charger / calculer / formater le texte / écrire les fichiers
+- [ ] Créer `resume_global` (`analyse.py`) : dictionnaire `nb_etudiants`, `nb_cours`, `nb_notes`, `nb_evalues`, `moyenne`, `taux_reussite`
+- [ ] Créer `formater_rapport_global` (`rapport.py`)
+- [ ] Créer `formater_rapport_cours` (`rapport.py`, cas du cours sans note : `n/a`)
 - [ ] Créer `formater_rapport_etudiant` (`rapport.py`)
 - [ ] Créer `ecrire_texte` avec `os.makedirs(..., exist_ok=True)` et `open`
-- [ ] Créer `generer_rapports` (appelle les autres, écrit tout, retourne `{"global": 1, "cours": 7, "etudiants": 40}`)
-- [ ] Réduire `executer` à : charger les 3 tables → appeler `generer_rapports` → afficher un message
+- [ ] Créer `generer_rapports` : appelle les fonctions ci-dessus, écrit tous les fichiers, retourne `{"global": 1, "cours": 7, "etudiants": 40}`
 - [ ] Après **chaque** fonction : relancer et comparer avec `sorties_avant/`
-- [ ] Relire les 3 fonctions créées par A (`resume_global`, `formater_rapport_global`, `formater_rapport_cours`)
+- [ ] Réduire `executer` à : charger les 3 tables → appeler `generer_rapports` → afficher un message (plus de calcul ni de texte dedans)
 
 **Point de contrôle :** `sorties/` strictement identique à `sorties_avant/`, les 6 fonctions existent, `executer` n'est plus un seul bloc.
+**Handoff vers A :** lui transmettre les écarts notés sur le rapport global, puis commit du jalon.
 
-## Jalon 2 — API publique et package installable (OS2)
+## Jalon 3 — Qualité du code (moi)
 
-- [ ] Vérifier que `from analyse_etudiants import charger_notes, taux_reussite` fonctionne
-- [ ] Tester `demo.py` depuis un **autre dossier** contenant un `donnees/`, package installé
-- [ ] Répondre : *que se passe-t-il si un utilisateur importe une fonction par son chemin complet alors qu'elle n'est pas dans `__all__` ?*
+⏳ **Après l'API publique d'A (jalon 2).**
 
-**Point de contrôle :** import public fonctionnel, `demo.py` tourne hors du projet.
-
-## Jalon 3 — Qualité du code (OS3)
-
+- [ ] **Docstrings style Google** (Args / Returns / Raises) sur tous les modules et fonctions publics
 - [ ] **Annotations de types** partout (`pd.DataFrame`, `pd.Series`, …)
 - [ ] **Validation des entrées** : `calculer_note_finale` (nombre, 0–20), `taux_reussite` (série non vide)
-- [ ] Vérifier : `calculer_note_finale(25)` et `taux_reussite(série vide)` lèvent une exception au message clair
+- [ ] Messages d'erreur clairs dans le chargement : fichier absent, colonne manquante, sans plantage brutal
+- [ ] Vérifier : `calculer_note_finale(25)` et `taux_reussite` sur série vide lèvent une exception au message clair
+- [ ] Répondre : *pour une note de 25, faut-il lever `TypeError` ou `ValueError` ? Et pour la chaîne `"12"` ?*
 - [ ] Répondre : *pourquoi les annotations de types ne suffisent-elles pas à valider les entrées ?*
-- [ ] Relire les docstrings de A (style Google : Args / Returns / Raises)
 
-**Point de contrôle :** exceptions claires ; docstrings, annotations et validation couvrent tout le code public. Relecture croisée : docstrings relues par B, validations relues par A.
+**Point de contrôle :** les deux exceptions lèvent un message clair ; docstrings, annotations et validation couvrent tout le code public.
 
-## Jalon 4 — Tests et défaut du code (OS4)
+## Jalon 5 — Nouvelles fonctions (moi)
 
-- [ ] Créer les tests du cours sans note (**OPT201** → rapport avec `n/a`) et de l'étudiant sans note (**M26140**)
-- [ ] Utiliser `tmp_path` pour les fichiers temporaires
-- [ ] Exécuter le test d'A qui compare le taux de réussite (60,62 %) à la colonne `statut` de `notes.csv` : il doit échouer
-- [ ] **Trouver la cause racine du défaut**, le corriger dans le code fourni, ajouter un test de non-régression
-- [ ] Répondre : *qu'est-ce qui a révélé le défaut ? Un test vert prouve-t-il que le code est correct ?*
-- [ ] Documenter ensemble (avec A) le défaut : ce qu'il faisait, le test qui l'a révélé, la correction — obligatoire pour le compte rendu et la soutenance
+⏳ **Après les tests verts d'A (jalon 4).**
 
-**Point de contrôle :** `python -m pytest` entièrement vert, ≥ 8 tests, taux de réussite global 60,62 %.
-
-## Jalon 5 — Nouvelles fonctions
-
+- [ ] `resume_notes(notes_finales)` dans `analyse.py` avec **NumPy** : moyenne, médiane, écart-type échantillon (`ddof=1`)
+- [ ] Ignore les valeurs vides, refuse une série vide
+- [ ] Tests avec des valeurs calculées **à la main** ; docstrings + annotations
+- [ ] Afficher les statistiques dans le rapport global : médiane **10,80**, écart-type **3,58**
 - [ ] `meilleurs_etudiants(notes, etudiants, cours, id_cours, nombre=3)` : colonnes `matricule`, `nom_complet`, `note_finale`, du meilleur au dernier
 - [ ] Ignore les absents ; table vide pour un cours sans note (OPT201)
-- [ ] Refuse par une exception adaptée : cours inexistant, `nombre` ≤ 0, `nombre` non entier
-- [ ] Tests + docstrings Google + annotations
-- [ ] Afficher le résultat dans le rapport de chaque cours, sous les statistiques
-- [ ] Relire et exécuter `resume_notes` de A (moyenne, médiane, écart-type `ddof=1` ; vérifier médiane 10,80 et écart-type 3,58 dans le rapport global)
+- [ ] Refuse par une exception adaptée : cours inexistant, `nombre` ≤ 0 ou non entier
+- [ ] Tests + docstrings + affichage du résultat dans le rapport de chaque cours, sous les statistiques
 
 **Point de contrôle :** rapport global affiche médiane 10,80 et écart-type 3,58 ; les deux fonctions sont testées et intégrées.
 
-## Jalon 6 — Métadonnées du package (OS5)
+## Jalon 7 — Construction, publication, validation (moi)
 
-- [ ] Écrire le **README.md** complet : installation, fonctionnalités, exemple d'utilisation, justification de toute bibliothèque hors Pandas/NumPy/Matplotlib
-- [ ] Relire le `pyproject.toml` de A (nom `analyse-etudiants-nom1-nom2`, extras, dépendances, `pytest` dans le groupe dev)
-- [ ] Après la réinstallation de A : vérifier `python -m pip show` (version + `Requires:`), puis relancer `python -m pytest`
+⏳ **Après le `pyproject.toml` d'A (jalon 6).**
 
-**Point de contrôle :** `pip show` affiche version et dépendances ; pytest reste vert.
-
-## Jalon 7 — Construction, publication, validation (OS6)
-
+- [ ] `python -m pytest` vert → supprimer `dist/` → `python -m build` → `python -m twine check dist/*`
+- [ ] Créer un compte TestPyPI et un jeton, publier avec `python -m twine upload --repository testpypi dist/*`
+- [ ] **Relancer la même commande d'envoi et noter le message de refus**
+- [ ] S'assurer que `.pypirc` et le jeton restent hors du projet et hors Git
 - [ ] Créer `validation/` **hors du projet**, avec un environnement neuf
-- [ ] Installer le package depuis TestPyPI avec `--no-deps`, puis Pandas/NumPy depuis le vrai PyPI
+- [ ] Installer le package depuis TestPyPI **avec `--no-deps`**, puis Pandas/NumPy depuis le vrai PyPI
 - [ ] Copier `demo.py` + `donnees/` dans `validation/` et lancer `python demo.py`
 - [ ] Vérifier la sortie attendue : `40` / `7` / `196` / `Moyenne générale : 10.87` / `Taux de réussite : 60.62 %`
-- [ ] Relire la publication d'A (page TestPyPI accessible, `.pypirc` et jeton hors Git, message de refus à la 2ᵉ ré-essai noté)
 - [ ] Répondre : *pourquoi valider dans un environnement vierge et depuis un autre dossier ? Que faire si on découvre une erreur après publication ?*
 
-**Point de contrôle :** page TestPyPI accessible, `demo.py` exécuté hors du projet dans l'environnement vierge.
+**Point de contrôle :** page TestPyPI accessible, `demo.py` exécuté dans l'environnement vierge sans utiliser le dossier du projet.
+
+---
+
+# JALONS D'A (0, 2, 4, 6) — mon rôle : relecture
+
+Règle : avant le commit de fin de jalon d'A, je lis son code et je pose au moins une question.
+
+- [ ] **Jalon 2** : relire `__init__.py` / `__all__` — rien d'utile n'est oublié, rien d'interne n'est exposé
+- [ ] **Jalon 4** : relire les tests et la correction du défaut ; je dois pouvoir expliquer le défaut moi-même à la soutenance
+- [ ] **Jalon 6** : relire `pyproject.toml` et `README.md` (nom, version justifiée, extras, dépendances, pytest en dev)
+- [ ] Être prêt à expliquer les jalons 0, 2, 4, 6 à la soutenance
+
+---
+
+## Compte rendu PDF et soutenance (B)
+
+- [ ] Captures et textes des **jalons 1, 3, 5, 7** (étapes, questions, capture, courte explication)
+- [ ] Réponses aux questions de compréhension des jalons 1, 3, 5, 7
+- [ ] Section **répartition du travail** (le PDF)
+- [ ] Relecture complète du PDF avant dépôt du formulaire Google
+- [ ] Répétition le 8 janvier : je présente les jalons 1, 3, 5, 7, A présente 0, 2, 4, 6, puis questions croisées
 
 ## Bonus (optionnel, si le temps reste)
 
 - [ ] Entrée de ligne de commande `analyse-etudiants` déclarée dans `pyproject.toml`
-  (A s'occupe de la figure Matplotlib dans `sorties/figures/`)
-
-## Compte rendu PDF et soutenance
-
-- [ ] Captures et textes des **jalons 4 à 7** (étapes, questions, capture, courte explication)
-- [ ] Réponses aux questions de compréhension des jalons 4 à 7
-- [ ] Section **version choisie et justification** + section **répartition du travail** (le PDF)
-- [ ] Relecture complète du PDF avant dépôt du formulaire Google
-- [ ] Répétition de soutenance le 8 janvier : A présente OS1–OS3, B présente OS4–OS6, puis questions croisées
+  ⏳ **après le `pyproject.toml` d'A (jalon 6)** — se coordonner avec lui
+  (A fait la figure Matplotlib dans `sorties/figures/`)
