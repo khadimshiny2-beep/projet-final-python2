@@ -14,17 +14,17 @@ Membres : [Prénom A] [Nom A] (A) et [Prénom B] [Nom B] (B) — **date limite :
 
 ## Calendrier
 
-| Période | Jalon | Qui |
-|---|---|---|
-| 22 – 26 déc. | 0 — Organisation | **A (moi)** |
-| 22 – 26 déc. | 1 — Décomposition | B |
-| 27 – 29 déc. | 2 — API publique | **A (moi)** |
-| 27 – 29 déc. | 3 — Qualité du code | B |
-| 30 déc. – 1ᵉʳ jan. | 4 — Tests et défaut | **A (moi)** |
-| 2 – 4 jan. | 5 — Nouvelles fonctions | B |
-| 5 – 6 jan. | 6 — Métadonnées | **A (moi)** |
-| 7 jan. | 7 — Publication | B |
-| 8 jan. | Compte rendu PDF | A assemble, B relit |
+| Période               | Jalon                    | Qui                 |
+| ---------------------- | ------------------------ | ------------------- |
+| 22 – 26 déc.         | 0 — Organisation        | **A (moi)**   |
+| 22 – 26 déc.         | 1 — Décomposition      | B                   |
+| 27 – 29 déc.         | 2 — API publique        | **A (moi)**   |
+| 27 – 29 déc.         | 3 — Qualité du code    | B                   |
+| 30 déc. – 1ᵉʳ jan. | 4 — Tests et défaut    | **A (moi)**   |
+| 2 – 4 jan.            | 5 — Nouvelles fonctions | B                   |
+| 5 – 6 jan.            | 6 — Métadonnées       | **A (moi)**   |
+| 7 jan.                 | 7 — Publication         | B                   |
+| 8 jan.                 | Compte rendu PDF         | A assemble, B relit |
 
 ---
 
@@ -34,13 +34,13 @@ Membres : [Prénom A] [Nom A] (A) et [Prénom B] [Nom B] (B) — **date limite :
 
 ⏳ **Aucune dépendance : c'est le point de départ.**
 
-- [x] Créer le dépôt GitHub avec le contenu du dossier fourni
-- [x] Ajouter B comme collaborateur
-- [x] Premier commit (message clair)
-- [x] Créer et activer `.venv` sur ma machine
-- [x] `python -m pip install -e .` puis `python -m pip install pandas pytest`
-- [x] Vérifier que `.venv/` est bien dans `.gitignore`
-- [x] `python -m pytest` : les 3 tests fournis passent
+- [X] Créer le dépôt GitHub avec le contenu du dossier fourni
+- [X] Ajouter B comme collaborateur
+- [X] Premier commit (message clair)
+- [X] Créer et activer `.venv` sur ma machine
+- [X] `python -m pip install -e .` puis `python -m pip install pandas pytest`
+- [X] Vérifier que `.venv/` est bien dans `.gitignore`
+- [X] `python -m pytest` : les 3 tests fournis passent
 
 **Point de contrôle :** `.venv` ignoré par Git, premier commit présent, pytest vert.
 **Handoff vers B :** B clone le dépôt et crée son propre environnement (pré-requis dans son fichier) puis démarre le jalon 1.
@@ -49,14 +49,18 @@ Membres : [Prénom A] [Nom A] (A) et [Prénom B] [Nom B] (B) — **date limite :
 
 ⏳ **Après le jalon 1 de B** (les 6 fonctions extraites doivent exister pour décider de l'API).
 
-- [ ] Décider de l'API publique : ce qu'on expose dans `__init__.py` + `__all__`, et ce qu'on n'expose pas (avec la raison)
-- [ ] Importer et déclarer l'API dans `__all__`
-- [ ] Vérifier que `from analyse_etudiants import charger_notes, taux_reussite` fonctionne
-- [ ] Tester `demo.py` depuis un **autre dossier** contenant un `donnees/`, avec le package installé
-- [ ] Répondre : *pourquoi ne pas tout exposer dans `__all__` ?*
-- [ ] Répondre : *que se passe-t-il si un utilisateur importe une fonction par son chemin complet alors qu'elle n'est pas dans l'API publique ?*
+- [X] Décider de l'API publique : ce qu'on expose dans `__init__.py` + `__all__`, et ce qu'on n'expose pas (avec la raison)
+- [X] Importer et déclarer l'API dans `__all__`
+- [X] Vérifier que `from analyse_etudiants import charger_notes, taux_reussite` fonctionne
+- [X] Tester `demo.py` depuis un **autre dossier** contenant un `donnees/`, avec le package installé
+- [X] Répondre : *pourquoi ne pas tout exposer dans `__all__` ?*
 
-**Point de contrôle :** import public fonctionnel, `demo.py` tourne hors du projet.
+- Parce que **all** est un contrat : tout ce qui y figure doit continuer de fonctionner dans les prochaines versions, sans exception. L'exposer entièrement reviendrait à figer les détails internes — si on change la mise en forme d'un rapport (formater_rapport_*), ce serait une rupture pour tous les utilisateurs. Une petite API dit clairement ce que le package fait (charger → calculer → rapports) au lieu de montrer comment il est construit.
+
+- [X] Répondre : *que se passe-t-il si un utilisateur importe une fonction par son chemin complet alors qu'elle n'est pas dans l'API publique ?*
+
+- Ça marche quand même — Python n'impose aucune barrière. from analyse_etudiants.rapport import ecrire_texte fonctionne, et **all** ne contrôle que from analyse_etudiants import * et ce que help() affiche. Mais l'utilisateur est alors hors contrat : cette fonction peut être renommée ou supprimée sans prévenir (pas de version majeure nécessaire), sans que ce soit une « rupture » puisqu'elle n'était pas publique. L'API publique est une promesse documentée, pas un mur technique.
+  **Point de contrôle :** import public fonctionnel, `demo.py` tourne hors du projet.
 
 ## Jalon 4 — Tests et défaut du code (moi)
 

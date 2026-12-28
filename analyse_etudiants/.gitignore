@@ -5,6 +5,7 @@ __pycache__/
 build/
 dist/
 sorties/
+sorties_avant/
 .pytest_cache/
 .pypirc
 .obsidian
