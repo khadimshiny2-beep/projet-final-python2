@@ -1,4 +1,4 @@
-# TODO — Membre B — jalons 1, 3, 5, 7
+ # TODO — Membre B — jalons 1, 3, 5, 7 
 
 **Alternance :** je fais les jalons **1, 3, 5, 7** ; A fait les **0, 2, 4, 6** (un jalon chacun, l'autre fait le suivant). Sur les jalons d'A, mon rôle est la relecture.
 Répartition du travail — Projet Python 2. Source : `repartition_taches_binome.pdf`.
