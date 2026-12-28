@@ -1,13 +1,22 @@
-"""Génération des rapports texte."""
+"""Génération des rapports texte à partir des résumés calculés."""
 
 import os
+
+import pandas as pd
 
 from .analyse import resume_cours, resume_etudiants, resume_global
 from .chargement import charger_cours, charger_etudiants, charger_notes
 
 
-def formater_rapport_global(resume):
-    """Fabrique le texte du rapport global à partir du dictionnaire de resume_global."""
+def formater_rapport_global(resume: dict[str, int | float]) -> str:
+    """Fabrique le texte du rapport global.
+
+    Args:
+        resume: Dictionnaire retourné par ``resume_global``.
+
+    Returns:
+        Le texte du rapport global, prêt à être écrit dans un fichier.
+    """
     texte = "RAPPORT GLOBAL\n==============\n"
     texte += "Étudiants           : " + str(resume["nb_etudiants"]) + "\n"
     texte += "Cours               : " + str(resume["nb_cours"]) + "\n"
@@ -18,8 +27,16 @@ def formater_rapport_global(resume):
     return texte
 
 
-def formater_rapport_cours(ligne):
-    """Fabrique le texte du rapport d'un cours à partir d'une ligne de resume_cours."""
+def formater_rapport_cours(ligne: pd.Series) -> str:
+    """Fabrique le texte du rapport d'un cours.
+
+    Args:
+        ligne: Une ligne du DataFrame retourné par ``resume_cours``.
+
+    Returns:
+        Le texte du rapport du cours. Les statistiques valent ``n/a``
+        lorsqu'aucune note n'a été évaluée pour ce cours.
+    """
     texte = "RAPPORT DU COURS " + ligne["code_cours"] + "\n"
     texte += "Nom                 : " + ligne["nom_cours"] + "\n"
     texte += "Étudiants évalués   : " + str(int(ligne["nb_evalues"])) + "\n"
@@ -36,17 +53,38 @@ def formater_rapport_cours(ligne):
     return texte
 
 
-def ecrire_texte(chemin, texte):
-    """Écrit le texte dans le fichier chemin, en créant le dossier parent si besoin."""
-    dossier = os.path.dirname(chemin)
+def ecrire_texte(chemin: str | os.PathLike[str], texte: str) -> None:
+    """Écrit un texte dans un fichier UTF-8.
+
+    Le dossier parent est créé s'il n'existe pas encore.
+
+    Args:
+        chemin: Chemin du fichier à écrire.
+        texte: Contenu texte à écrire.
+
+    Returns:
+        ``None``.
+
+    Raises:
+        OSError: Si le fichier ne peut pas être créé ou écrit.
+    """
+    dossier = os.path.dirname(os.fspath(chemin))
     if dossier:
         os.makedirs(dossier, exist_ok=True)
     with open(chemin, "w", encoding="utf-8") as fichier:
         fichier.write(texte)
 
 
-def formater_rapport_etudiant(ligne):
-    """Fabrique le texte du rapport d'un étudiant à partir d'une ligne de resume_etudiants."""
+def formater_rapport_etudiant(ligne: pd.Series) -> str:
+    """Fabrique le texte du rapport d'un étudiant.
+
+    Args:
+        ligne: Une ligne du DataFrame retourné par ``resume_etudiants``.
+
+    Returns:
+        Le texte du rapport de l'étudiant. La moyenne vaut ``n/a`` si
+        l'étudiant n'a aucune note évaluée.
+    """
     texte = "RAPPORT DE " + ligne["nom_complet"] + "\n"
     texte += "Matricule           : " + ligne["matricule"] + "\n"
     texte += "Cohorte             : " + ligne["cohorte"] + "\n"
@@ -59,11 +97,30 @@ def formater_rapport_etudiant(ligne):
     return texte
 
 
-def generer_rapports(notes, etudiants, cours, dossier_sortie):
-    """Génère le rapport global, les rapports par cours et par étudiant.
+def generer_rapports(
+    notes: pd.DataFrame,
+    etudiants: pd.DataFrame,
+    cours: pd.DataFrame,
+    dossier_sortie: str | os.PathLike[str],
+) -> dict[str, int]:
+    """Génère tous les rapports texte dans un dossier de sortie.
 
-    Retourne le nombre de fichiers écrits dans chaque catégorie.
+    Args:
+        notes: Table des notes.
+        etudiants: Table des étudiants.
+        cours: Table des cours.
+        dossier_sortie: Dossier où écrire les rapports.
+
+    Returns:
+        Le nombre de fichiers écrits dans chaque catégorie, par exemple
+        ``{"global": 1, "cours": 7, "etudiants": 40}``.
+
+    Raises:
+        ValueError: Si aucune note n'est évaluée (taux global impossible).
+        OSError: Si un fichier de rapport ne peut pas être écrit.
     """
+    dossier_sortie = os.fspath(dossier_sortie)
+
     # rapport global
     resume = resume_global(notes, etudiants, cours)
     chemin_global = os.path.join(dossier_sortie, "rapport_global.txt")
@@ -88,7 +145,28 @@ def generer_rapports(notes, etudiants, cours, dossier_sortie):
     }
 
 
-def executer(dossier_donnees, dossier_sortie):
+def executer(
+    dossier_donnees: str | os.PathLike[str],
+    dossier_sortie: str | os.PathLike[str],
+) -> None:
+    """Charge les données et génère les rapports.
+
+    Args:
+        dossier_donnees: Dossier contenant ``etudiants.csv``, ``cours.csv``
+            et ``notes.csv``.
+        dossier_sortie: Dossier où écrire les rapports.
+
+    Returns:
+        ``None``.
+
+    Raises:
+        FileNotFoundError: Si un fichier de données est introuvable.
+        ValueError: Si un fichier de données est invalide ou si aucune note
+            n'est évaluée.
+        OSError: Si un fichier de rapport ne peut pas être écrit.
+    """
+    dossier_sortie = os.fspath(dossier_sortie)
+
     # chargement des 3 tables
     etudiants = charger_etudiants(dossier_donnees)
     cours = charger_cours(dossier_donnees)

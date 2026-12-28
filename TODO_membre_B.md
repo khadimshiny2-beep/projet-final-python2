@@ -64,13 +64,19 @@ Le dépôt vient d'A (jalon 0). Sur **ma machine** — l'énoncé appelle ça ja
 
 ⏳ **Après l'API publique d'A (jalon 2).**
 
-- [ ] **Docstrings style Google** (Args / Returns / Raises) sur tous les modules et fonctions publics
-- [ ] **Annotations de types** partout (`pd.DataFrame`, `pd.Series`, …)
-- [ ] **Validation des entrées** : `calculer_note_finale` (nombre, 0–20), `taux_reussite` (série non vide)
-- [ ] Messages d'erreur clairs dans le chargement : fichier absent, colonne manquante, sans plantage brutal
-- [ ] Vérifier : `calculer_note_finale(25)` et `taux_reussite` sur série vide lèvent une exception au message clair
-- [ ] Répondre : _pour une note de 25, faut-il lever `TypeError` ou `ValueError` ? Et pour la chaîne `"12"` ?_
-- [ ] Répondre : _pourquoi les annotations de types ne suffisent-elles pas à valider les entrées ?_
+- [x] **Docstrings style Google** (Args / Returns / Raises) sur tous les modules et fonctions publics
+- [x] **Annotations de types** partout (`pd.DataFrame`, `pd.Series`, …)
+- [x] **Validation des entrées** : `calculer_note_finale` (nombre, 0–20), `taux_reussite` (série non vide)
+- [x] Messages d'erreur clairs dans le chargement : fichier absent, colonne manquante, sans plantage brutal
+- [x] Vérifier : `calculer_note_finale(25)` et `taux_reussite` sur série vide lèvent une exception au message clair
+- [x] Répondre : _pour une note de 25, faut-il lever `TypeError` ou `ValueError` ? Et pour la chaîne `"12"` ?_
+
+  - Pour `25` : **`ValueError`** — c'est bien un nombre (bon type), mais sa valeur est hors de l'intervalle autorisé [0, 20].
+  - Pour `"12"` : **`TypeError`** — c'est une chaîne de caractères, donc le type attendu (nombre) n'est pas respecté ; on ne convertit pas implicitement pour éviter les surprises.
+
+- [x] Répondre : _pourquoi les annotations de types ne suffisent-elles pas à valider les entrées ?_
+
+  - Les annotations sont des indications pour les humains et les outils d'analyse statique (IDE, mypy, pyright) : **Python ne les vérifie pas à l'exécution**. Rien n'empêche d'appeler `calculer_note_finale(25, 10)` ou `calculer_note_finale("12", 10)` : sans contrôles explicites, le code calculerait une note fausse (25) ou planterait avec une erreur interne peu claire. Les annotations documentent le contrat ; les contrôles (`isinstance`, comparaisons) le font respecter.
 
 **Point de contrôle :** les deux exceptions lèvent un message clair ; docstrings, annotations et validation couvrent tout le code public.
 
@@ -111,7 +117,7 @@ Le dépôt vient d'A (jalon 0). Sur **ma machine** — l'énoncé appelle ça ja
 
 Règle : avant le commit de fin de jalon d'A, je lis son code et je pose au moins une question.
 
-- [ ] **Jalon 2** : relire `__init__.py` / `__all__` — rien d'utile n'est oublié, rien d'interne n'est exposé
+- [x] **Jalon 2** : relire `__init__.py` / `__all__` — rien d'utile n'est oublié, rien d'interne n'est exposé — relecture et questions dans `RETOUR_jalon2_vers_A.md`
 - [ ] **Jalon 4** : relire les tests et la correction du défaut ; je dois pouvoir expliquer le défaut moi-même à la soutenance
 - [ ] **Jalon 6** : relire `pyproject.toml` et `README.md` (nom, version justifiée, extras, dépendances, pytest en dev)
 - [ ] Être prêt à expliquer les jalons 0, 2, 4, 6 à la soutenance
