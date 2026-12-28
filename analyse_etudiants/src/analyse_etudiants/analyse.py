@@ -1,31 +1,134 @@
-"""Calculs sur les notes."""
+"""Calculs statistiques sur les notes des étudiants.
+
+Ce module regroupe les fonctions de calcul : note finale d'une évaluation,
+validation d'une note, taux de réussite et résumés par étudiant, par cours
+ou pour l'ensemble du bulletin.
+"""
+
+import math
+import numbers
 
 import pandas as pd
 
 SEUIL_VALIDATION = 10.0
 
 
-def calculer_note_finale(controle_continu, examen):
+def _valider_note(note: float, nom: str) -> float:
+    """Vérifie qu'une note est un nombre réel compris entre 0 et 20.
+
+    Args:
+        note: Valeur à vérifier.
+        nom: Nom de l'argument utilisé dans le message d'erreur.
+
+    Returns:
+        La note convertie en ``float``.
+
+    Raises:
+        TypeError: Si ``note`` n'est pas un nombre réel (ou est un booléen).
+        ValueError: Si ``note`` est hors de l'intervalle [0, 20] ou vaut NaN.
+    """
+    if isinstance(note, bool) or not isinstance(note, numbers.Real):
+        raise TypeError(
+            f"{nom} doit être un nombre (int ou float), "
+            f"reçu {type(note).__name__} : {note!r}."
+        )
+    valeur = float(note)
+    if math.isnan(valeur):
+        raise ValueError(f"{nom} ne peut pas être NaN (pas un nombre).")
+    if not 0 <= valeur <= 20:
+        raise ValueError(f"{nom} doit être compris entre 0 et 20, reçu {note!r}.")
+    return valeur
+
+
+def calculer_note_finale(controle_continu: float, examen: float) -> float:
+    """Calcule la note finale à partir du contrôle continu et de l'examen.
+
+    La note finale vaut 40 % du contrôle continu et 60 % de l'examen,
+    arrondie à deux décimales.
+
+    Args:
+        controle_continu: Note de contrôle continu, nombre entre 0 et 20.
+        examen: Note d'examen, nombre entre 0 et 20.
+
+    Returns:
+        La note finale arrondie à deux décimales.
+
+    Raises:
+        TypeError: Si une des notes n'est pas un nombre.
+        ValueError: Si une des notes est hors de l'intervalle [0, 20].
+    """
+    controle_continu = _valider_note(controle_continu, "Le contrôle continu")
+    examen = _valider_note(examen, "L'examen")
     return round(0.4 * controle_continu + 0.6 * examen, 2)
 
 
-def est_valide(note):
+def est_valide(note: float) -> bool:
+    """Indique si une note est valide au regard du seuil de validation.
+
+    Args:
+        note: Note à tester.
+
+    Returns:
+        ``True`` si la note est valide, ``False`` sinon.
+    """
     return note > SEUIL_VALIDATION
 
 
+def taux_reussite(notes_finales: pd.Series) -> float:
+    """Calcule le pourcentage de notes validées dans une série.
 
-def taux_reussite(notes_finales):
+    Args:
+        notes_finales: Série de notes finales (sans valeurs manquantes).
+
+    Returns:
+        Le taux de réussite en pourcentage, entre 0 et 100.
+
+    Raises:
+        ValueError: Si la série est vide.
+    """
+    if len(notes_finales) == 0:
+        raise ValueError(
+            "La série des notes finales est vide : "
+            "le taux de réussite ne peut pas être calculé."
+        )
     valides = sum(est_valide(note) for note in notes_finales)
     return 100 * valides / len(notes_finales)
 
 
-def notes_evaluees(notes):
+def notes_evaluees(notes: pd.DataFrame) -> pd.DataFrame:
+    """Retourne les lignes de notes dont la note finale est renseignée.
+
+    Les lignes dont ``note_finale`` est vide (étudiants absents) sont
+    écartées.
+
+    Args:
+        notes: Table des notes contenant la colonne ``note_finale``.
+
+    Returns:
+        Une copie de la table limitée aux notes évaluées.
+    """
     # dropna enlève les lignes dont la note finale est vide (les absents)
     return notes.dropna(subset=["note_finale"])
 
 
-def resume_global(notes, etudiants, cours):
-    """Calcule les indicateurs globaux du bulletin (compteurs, moyenne, taux de réussite)."""
+def resume_global(
+    notes: pd.DataFrame, etudiants: pd.DataFrame, cours: pd.DataFrame
+) -> dict[str, int | float]:
+    """Calcule les indicateurs globaux du bulletin.
+
+    Args:
+        notes: Table des notes.
+        etudiants: Table des étudiants.
+        cours: Table des cours.
+
+    Returns:
+        Un dictionnaire contenant ``nb_etudiants``, ``nb_cours``,
+        ``nb_notes``, ``nb_evalues``, ``moyenne`` et ``taux_reussite``.
+
+    Raises:
+        ValueError: Si aucune note n'est évaluée, le taux de réussite ne
+            peut pas être calculé.
+    """
     evaluees = notes_evaluees(notes)
     return {
         "nb_etudiants": len(etudiants),
@@ -37,7 +140,20 @@ def resume_global(notes, etudiants, cours):
     }
 
 
-def resume_cours(notes, cours):
+def resume_cours(notes: pd.DataFrame, cours: pd.DataFrame) -> pd.DataFrame:
+    """Calcule les statistiques de chaque cours.
+
+    Args:
+        notes: Table des notes.
+        cours: Table des cours.
+
+    Returns:
+        Un DataFrame avec une ligne par cours et les colonnes
+        ``id_cours``, ``code_cours``, ``nom_cours``, ``nb_evalues``,
+        ``moyenne``, ``taux_reussite``, ``meilleure`` et ``pire``.
+        Les valeurs numériques valent ``NaN`` pour un cours sans note
+        évaluée.
+    """
     resultats = []
     evaluees = notes_evaluees(notes)
     # itertuples parcourt la table cours ligne par ligne
@@ -59,7 +175,22 @@ def resume_cours(notes, cours):
     return pd.DataFrame(resultats)
 
 
-def resume_etudiants(notes, etudiants, cours):
+def resume_etudiants(
+    notes: pd.DataFrame, etudiants: pd.DataFrame, cours: pd.DataFrame
+) -> pd.DataFrame:
+    """Calcule les statistiques de chaque étudiant.
+
+    Args:
+        notes: Table des notes.
+        etudiants: Table des étudiants.
+        cours: Table des cours (conservé pour homogénéité avec les autres
+            fonctions de résumé, non utilisé ici).
+
+    Returns:
+        Un DataFrame avec une ligne par étudiant et les colonnes
+        ``id_etudiant``, ``matricule``, ``nom_complet``, ``cohorte``,
+        ``nb_cours``, ``nb_valides`` et ``moyenne``.
+    """
     evaluees = notes_evaluees(notes)
     resultats = []
     for un_etudiant in etudiants.itertuples():
