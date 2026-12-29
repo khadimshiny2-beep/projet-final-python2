@@ -1,4 +1,5 @@
-"""Calculs statistiques sur les notes des étudiants.
+"""
+Calculs statistiques sur les notes des étudiants.
 
 Ce module regroupe les fonctions de calcul : note finale d'une évaluation,
 validation d'une note, taux de réussite et résumés par étudiant, par cours

@@ -66,15 +66,15 @@ Membres : [Prénom A] [Nom A] (A) et [Prénom B] [Nom B] (B) — **date limite :
 
 ⏳ **Après le jalon 3 de B**, et après les **écarts que B note au jalon 1** (il te les transmet au handoff — ils servent à comprendre le défaut).
 
-- [ ] Créer `tests/test_analyse.py`
-- [ ] Tests de `calculer_note_finale`, `est_valide`, `taux_reussite` : cas normaux, cas limites (0, 20, **note finale exactement 10**), erreurs avec `pytest.raises`
-- [ ] Regrouper les cas avec `@pytest.mark.parametrize`
-- [ ] Utiliser `tmp_path` pour les fichiers temporaires
-- [ ] Tests du cours sans note (**OPT201** → rapport avec `n/a`) et de l'étudiant sans note (**M26140**)
-- [ ] **Écrire le test qui compare le taux de réussite calculé (60,62 %) à la colonne `statut` de `notes.csv`** — il doit échouer et révéler le défaut
-- [ ] **Trouver la cause racine du défaut**, le corriger dans le code fourni, ajouter un test de non-régression
-- [ ] Répondre : *qu'est-ce qui a révélé le défaut ? Un test vert prouve-t-il que le code est correct ?*
-- [ ] Rédiger la section « défaut du code » du compte rendu : ce qu'il faisait, le test qui l'a révélé, la correction
+- [x] Créer `tests/test_analyse.py`
+- [x] Tests de `calculer_note_finale`, `est_valide`, `taux_reussite` : cas normaux, cas limites (0, 20, **note finale exactement 10**), erreurs avec `pytest.raises`
+- [x] Regrouper les cas avec `@pytest.mark.parametrize`
+- [x] Utiliser `tmp_path` pour les fichiers temporaires
+- [x] Tests du cours sans note (**OPT201** → rapport avec `n/a`) et de l'étudiant sans note (**M26140**)
+- [x] **Écrire le test qui compare le taux de réussite calculé (60,62 %) à la colonne `statut` de `notes.csv`** — il doit échouer et révéler le défaut
+- [x] **Trouver la cause racine du défaut**, le corriger dans le code fourni, ajouter un test de non-régression
+- [x] Répondre : *qu'est-ce qui a révélé le défaut ? Un test vert prouve-t-il que le code est correct ?*
+- [x] Rédiger la section « défaut du code » du compte rendu : ce qu'il faisait, le test qui l'a révélé, la correction
 
 **Point de contrôle :** `python -m pytest` entièrement vert, ≥ 8 tests, taux de réussite global 60,62 %.
 
@@ -82,11 +82,11 @@ Membres : [Prénom A] [Nom A] (A) et [Prénom B] [Nom B] (B) — **date limite :
 
 ⏳ **Après le jalon 5 de B.**
 
-- [ ] `pyproject.toml` complet : nom unique `analyse-etudiants-nom1-nom2` (noms sans accents, en minuscules), version choisie **et justifiée**, description, Python ≥ 3.10, dépendances réellement importées, `pytest` dans le groupe de développement
-- [ ] Réinstaller avec le groupe de développement (`pip install -e ".[dev]"`) et vérifier `python -m pip show`
-- [ ] Relancer `python -m pytest` après la réinstallation
-- [ ] Écrire le `README.md` complet : installation, fonctionnalités, exemple d'utilisation, justification de toute bibliothèque hors Pandas/NumPy/Matplotlib
-- [ ] Répondre : *quelle différence entre nom de distribution et nom d'import ? Pourquoi `pandas>=2.2` plutôt que `pandas` seul ?*
+- [x] `pyproject.toml` complet : nom unique `analyseur-de-notes-khadim-gueye-mame-binta-niang` (noms sans accents, en minuscules), version choisie **et justifiée** (0.1.0, dev initial), description, Python ≥ 3.10, dépendances réellement importées (pandas>=2.2), `pytest` dans le groupe de développement
+- [x] Réinstaller avec le groupe de développement (`pip install -e ".[dev]"`) et vérifier `python -m pip show`
+- [x] Relancer `python -m pytest` après la réinstallation (57 tests verts)
+- [x] Écrire le `README.md` complet : installation, fonctionnalités, exemple d'utilisation, justification de toute bibliothèque hors Pandas/NumPy/Matplotlib
+- [x] Répondre : *quelle différence entre nom de distribution et nom d'import ? Pourquoi `pandas>=2.2` plutôt que `pandas` seul ?*
 
 **Point de contrôle :** `pip show` affiche version et dépendances (`Requires:`), pytest reste vert.
 
