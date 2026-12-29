@@ -3,14 +3,26 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "analyse-etudiants"             # TODO : nom unique sur TestPyPI, avec vos deux noms (OS5)
-version = "0.1.0"                     # TODO : numéro adapté aux changements (OS5)
-description = "TODO"                  # TODO : une phrase (OS5)
+# Nom de distribution demande par le binome. Le '&' a ete retire car il n'est
+# pas autorisé dans un identifiant PEP 508 (setuptools rejette project.name).
+# Forme normalisee utilisee ci-dessous (minuscules, separateurs '-').
+name = "analyseur-de-notes-khadim-gueye-mame-binta-niang"
+# 0.1.0 : premiere version publique, semestre academique. L'API publique est
+# encore instable (pas de garantie de retro-compatibilite), d'où le 0.x
+# (SemVer : 0.y.z = developpement initial, tout peut changer).
+version = "0.1.0"
+description = "Analyse de notes d'etudiants : chargement CSV, calculs de notes finales et taux de reussite, generation de rapports texte."
 readme = "README.md"
-dependencies = []                     # TODO : ce que le code importe (OS5)
+requires-python = ">=3.10"
+# Dependances vraiment importees par le code source (pandas uniquement pour l'instant).
+dependencies = [
+    "pandas>=2.2",
+]
 
 [project.optional-dependencies]
-dev = []                              # TODO : outils de développement (OS5)
+dev = [
+    "pytest>=8.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
