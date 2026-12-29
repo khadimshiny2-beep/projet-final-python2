@@ -71,7 +71,7 @@ def est_valide(note: float) -> bool:
     Returns:
         ``True`` si la note est valide, ``False`` sinon.
     """
-    return note > SEUIL_VALIDATION
+    return note >= SEUIL_VALIDATION
 
 
 def taux_reussite(notes_finales: pd.Series) -> float:
