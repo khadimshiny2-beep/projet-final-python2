@@ -4,7 +4,12 @@ import os
 
 import pandas as pd
 
-from .analyse import resume_cours, resume_etudiants, resume_global
+from .analyse import (
+    meilleurs_etudiants,
+    resume_cours,
+    resume_etudiants,
+    resume_global,
+)
 from .chargement import charger_cours, charger_etudiants, charger_notes
 
 
@@ -23,19 +28,27 @@ def formater_rapport_global(resume: dict[str, int | float]) -> str:
     texte += "Notes enregistrées  : " + str(resume["nb_notes"]) + "\n"
     texte += "Notes évaluées      : " + str(resume["nb_evalues"]) + "\n"
     texte += "Moyenne générale    : " + format(resume["moyenne"], ".2f") + "\n"
+    texte += "Médiane             : " + format(resume["mediane"], ".2f") + "\n"
+    texte += "Écart-type          : " + format(resume["ecart_type"], ".2f") + "\n"
     texte += "Taux de réussite    : " + format(resume["taux_reussite"], ".2f") + " %\n"
     return texte
 
 
-def formater_rapport_cours(ligne: pd.Series) -> str:
+def formater_rapport_cours(
+    ligne: pd.Series, meilleurs: pd.DataFrame | None = None
+) -> str:
     """Fabrique le texte du rapport d'un cours.
 
     Args:
         ligne: Une ligne du DataFrame retourné par ``resume_cours``.
+        meilleurs: Table retournée par ``meilleurs_etudiants`` pour ce
+            cours. Si elle est fournie, elle est affichée sous les
+            statistiques ; ``None`` n'ajoute pas cette section.
 
     Returns:
         Le texte du rapport du cours. Les statistiques valent ``n/a``
-        lorsqu'aucune note n'a été évaluée pour ce cours.
+        lorsqu'aucune note n'a été évaluée pour ce cours ; la section des
+        meilleurs étudiants indique ``aucun`` si la table est vide.
     """
     texte = "RAPPORT DU COURS " + ligne["code_cours"] + "\n"
     texte += "Nom                 : " + ligne["nom_cours"] + "\n"
@@ -50,6 +63,18 @@ def formater_rapport_cours(ligne: pd.Series) -> str:
         texte += "Taux de réussite    : " + format(ligne["taux_reussite"], ".2f") + " %\n"
         texte += "Meilleure note      : " + format(ligne["meilleure"], ".2f") + "\n"
         texte += "Moins bonne note    : " + format(ligne["pire"], ".2f") + "\n"
+
+    if meilleurs is not None:
+        if meilleurs.empty:
+            texte += "\nMeilleurs étudiants : aucun\n"
+        else:
+            texte += "\nMeilleurs étudiants :\n"
+            for rang, (_, etudiant) in enumerate(meilleurs.iterrows(), start=1):
+                texte += (
+                    f"  {rang}. {etudiant['matricule']} - "
+                    f"{etudiant['nom_complet']} : "
+                    f"{format(etudiant['note_finale'], '.2f')}\n"
+                )
     return texte
 
 
@@ -130,7 +155,10 @@ def generer_rapports(
     table_cours = resume_cours(notes, cours)
     for _, ligne in table_cours.iterrows():
         chemin = os.path.join(dossier_sortie, "cours", ligne["code_cours"] + ".txt")
-        ecrire_texte(chemin, formater_rapport_cours(ligne))
+        classement = meilleurs_etudiants(
+            notes, etudiants, cours, int(ligne["id_cours"])
+        )
+        ecrire_texte(chemin, formater_rapport_cours(ligne, classement))
 
     # rapports par étudiant
     table_etudiants = resume_etudiants(notes, etudiants, cours)

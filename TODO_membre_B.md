@@ -1,4 +1,4 @@
- # TODO — Membre B — jalons 1, 3, 5, 7 
+# TODO — Membre B — jalons 1, 3, 5, 7
 
 **Alternance :** je fais les jalons **1, 3, 5, 7** ; A fait les **0, 2, 4, 6** (un jalon chacun, l'autre fait le suivant). Sur les jalons d'A, mon rôle est la relecture.
 Répartition du travail — Projet Python 2. Source : `repartition_taches_binome.pdf`.
@@ -84,16 +84,16 @@ Le dépôt vient d'A (jalon 0). Sur **ma machine** — l'énoncé appelle ça ja
 
 ⏳ **Après les tests verts d'A (jalon 4).**
 
-- [ ] `resume_notes(notes_finales)` dans `analyse.py` avec **NumPy** : moyenne, médiane, écart-type échantillon (`ddof=1`)
-- [ ] Ignore les valeurs vides, refuse une série vide
-- [ ] Tests avec des valeurs calculées **à la main** ; docstrings + annotations
-- [ ] Afficher les statistiques dans le rapport global : médiane **10,80**, écart-type **3,58**
-- [ ] `meilleurs_etudiants(notes, etudiants, cours, id_cours, nombre=3)` : colonnes `matricule`, `nom_complet`, `note_finale`, du meilleur au dernier
-- [ ] Ignore les absents ; table vide pour un cours sans note (OPT201)
-- [ ] Refuse par une exception adaptée : cours inexistant, `nombre` ≤ 0 ou non entier
-- [ ] Tests + docstrings + affichage du résultat dans le rapport de chaque cours, sous les statistiques
+- [x] `resume_notes(notes_finales)` dans `analyse.py` avec **NumPy** : moyenne, médiane, écart-type échantillon (`ddof=1`)
+- [x] Ignore les valeurs vides, refuse une série vide
+- [x] Tests avec des valeurs calculées **à la main** ; docstrings + annotations — `tests/test_jalon5.py`
+- [x] Afficher les statistiques dans le rapport global : médiane **10,80**, écart-type **3,58**
+- [x] `meilleurs_etudiants(notes, etudiants, cours, id_cours, nombre=3)` : colonnes `matricule`, `nom_complet`, `note_finale`, du meilleur au dernier
+- [x] Ignore les absents ; table vide pour un cours sans note (OPT201)
+- [x] Refuse par une exception adaptée : cours inexistant (`ValueError`), `nombre` ≤ 0 (`ValueError`) ou non entier (`TypeError`)
+- [x] Tests + docstrings + affichage du résultat dans le rapport de chaque cours, sous les statistiques
 
-**Point de contrôle :** rapport global affiche médiane 10,80 et écart-type 3,58 ; les deux fonctions sont testées et intégrées.
+**Point de contrôle :** rapport global affiche médiane **10.80** et écart-type **3.58** ; les deux fonctions sont testées et intégrées (les 2 nouvelles fonctions sont aussi ajoutées à `__init__.py` / `__all__`). Vérifié : `python -m pytest` → 57 tests passent.
 
 ## Jalon 7 — Construction, publication, validation (moi)
 
@@ -118,7 +118,7 @@ Le dépôt vient d'A (jalon 0). Sur **ma machine** — l'énoncé appelle ça ja
 Règle : avant le commit de fin de jalon d'A, je lis son code et je pose au moins une question.
 
 - [x] **Jalon 2** : relire `__init__.py` / `__all__` — rien d'utile n'est oublié, rien d'interne n'est exposé — relecture et questions dans `RETOUR_jalon2_vers_A.md`
-- [ ] **Jalon 4** : relire les tests et la correction du défaut ; je dois pouvoir expliquer le défaut moi-même à la soutenance
+- [x] **Jalon 4** : relire les tests et la correction du défaut ; je dois pouvoir expliquer le défaut moi-même à la soutenance — relecture et question dans `RETOUR_jalon4_vers_A.md`
 - [ ] **Jalon 6** : relire `pyproject.toml` et `README.md` (nom, version justifiée, extras, dépendances, pytest en dev)
 - [ ] Être prêt à expliquer les jalons 0, 2, 4, 6 à la soutenance
 

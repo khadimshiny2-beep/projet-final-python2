@@ -8,6 +8,7 @@ ou pour l'ensemble du bulletin.
 import math
 import numbers
 
+import numpy as np
 import pandas as pd
 
 SEUIL_VALIDATION = 10.0
@@ -95,6 +96,43 @@ def taux_reussite(notes_finales: pd.Series) -> float:
     return 100 * valides / len(notes_finales)
 
 
+def resume_notes(notes_finales: pd.Series) -> dict[str, float]:
+    """Calcule les statistiques descriptives d'une série de notes.
+
+    Les valeurs vides (``NaN``) sont ignorées. La moyenne, la médiane et
+    l'écart-type sont calculés avec NumPy ; l'écart-type est l'écart-type
+    d'échantillon (``ddof=1``).
+
+    Args:
+        notes_finales: Série (ou séquence) de notes finales, éventuellement
+            avec des valeurs manquantes.
+
+    Returns:
+        Un dictionnaire avec ``moyenne``, ``mediane`` et ``ecart_type``.
+        ``ecart_type`` vaut ``NaN`` s'il reste moins de deux valeurs.
+
+    Raises:
+        ValueError: Si la série ne contient aucune valeur numérique après
+            suppression des valeurs vides.
+
+    Examples:
+        >>> resume_notes(pd.Series([8.0, 12.0, 16.0]))
+        {'moyenne': 12.0, 'mediane': 12.0, 'ecart_type': 4.0}
+    """
+    valeurs = pd.Series(notes_finales, dtype="float64").dropna().to_numpy()
+    if valeurs.size == 0:
+        raise ValueError(
+            "La série des notes finales est vide : "
+            "les statistiques ne peuvent pas être calculées."
+        )
+    ecart_type = float(np.std(valeurs, ddof=1)) if valeurs.size > 1 else float("nan")
+    return {
+        "moyenne": float(np.mean(valeurs)),
+        "mediane": float(np.median(valeurs)),
+        "ecart_type": ecart_type,
+    }
+
+
 def notes_evaluees(notes: pd.DataFrame) -> pd.DataFrame:
     """Retourne les lignes de notes dont la note finale est renseignée.
 
@@ -123,19 +161,23 @@ def resume_global(
 
     Returns:
         Un dictionnaire contenant ``nb_etudiants``, ``nb_cours``,
-        ``nb_notes``, ``nb_evalues``, ``moyenne`` et ``taux_reussite``.
+        ``nb_notes``, ``nb_evalues``, ``moyenne``, ``mediane``,
+        ``ecart_type`` et ``taux_reussite``.
 
     Raises:
-        ValueError: Si aucune note n'est évaluée, le taux de réussite ne
-            peut pas être calculé.
+        ValueError: Si aucune note n'est évaluée, les statistiques et le
+            taux de réussite ne peuvent pas être calculés.
     """
     evaluees = notes_evaluees(notes)
+    statistiques = resume_notes(evaluees["note_finale"])
     return {
         "nb_etudiants": len(etudiants),
         "nb_cours": len(cours),
         "nb_notes": len(notes),
         "nb_evalues": len(evaluees),
-        "moyenne": evaluees["note_finale"].mean(),
+        "moyenne": statistiques["moyenne"],
+        "mediane": statistiques["mediane"],
+        "ecart_type": statistiques["ecart_type"],
         "taux_reussite": taux_reussite(evaluees["note_finale"]),
     }
 
@@ -206,3 +248,68 @@ def resume_etudiants(
             "moyenne": siennes["note_finale"].mean() if len(siennes) else float("nan"),
         })
     return pd.DataFrame(resultats)
+
+
+def meilleurs_etudiants(
+    notes: pd.DataFrame,
+    etudiants: pd.DataFrame,
+    cours: pd.DataFrame,
+    id_cours: int,
+    nombre: int = 3,
+) -> pd.DataFrame:
+    """Retourne les meilleurs étudiants d'un cours selon leur note finale.
+
+    Les lignes dont la note finale est vide (absents) sont ignorées. Le
+    classement est trié de la meilleure note à la moins bonne.
+
+    Args:
+        notes: Table des notes.
+        etudiants: Table des étudiants.
+        cours: Table des cours, utilisée pour vérifier que ``id_cours``
+            existe.
+        id_cours: Identifiant du cours à classer.
+        nombre: Nombre maximum d'étudiants à retourner (entier strictement
+            positif). Vaut 3 par défaut.
+
+    Returns:
+        Un DataFrame avec les colonnes ``matricule``, ``nom_complet`` et
+        ``note_finale``, une ligne par étudiant du meilleur au dernier.
+        La table est vide (avec les mêmes colonnes) si le cours n'a aucune
+        note évaluée.
+
+    Raises:
+        ValueError: Si ``id_cours`` ne correspond à aucun cours, ou si
+            ``nombre`` est inférieur ou égal à 0.
+        TypeError: Si ``nombre`` n'est pas un entier.
+    """
+    if isinstance(nombre, bool) or not isinstance(nombre, numbers.Integral):
+        raise TypeError(
+            "Le nombre d'étudiants à retourner doit être un entier, "
+            f"reçu {type(nombre).__name__} : {nombre!r}."
+        )
+    if nombre <= 0:
+        raise ValueError(
+            "Le nombre d'étudiants à retourner doit être strictement positif, "
+            f"reçu {nombre}."
+        )
+    nombre = int(nombre)
+
+    if not (cours["id_cours"] == id_cours).any():
+        raise ValueError(
+            f"Cours inexistant : aucun cours ne correspond à id_cours={id_cours!r}."
+        )
+
+    colonnes = ["matricule", "nom_complet", "note_finale"]
+    evaluees = notes_evaluees(notes)
+    notes_cours = evaluees[evaluees["id_cours"] == id_cours]
+    if notes_cours.empty:
+        return pd.DataFrame(columns=colonnes)
+
+    classement = notes_cours.merge(
+        etudiants[["id_etudiant", "matricule", "prenom", "nom"]],
+        on="id_etudiant",
+        how="left",
+    )
+    classement["nom_complet"] = classement["prenom"] + " " + classement["nom"]
+    classement = classement.sort_values("note_finale", ascending=False, kind="stable")
+    return classement[colonnes].head(nombre).reset_index(drop=True)
