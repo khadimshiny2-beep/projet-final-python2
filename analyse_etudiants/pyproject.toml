@@ -14,9 +14,10 @@ version = "0.1.0"
 description = "Analyse de notes d'etudiants : chargement CSV, calculs de notes finales et taux de reussite, generation de rapports texte."
 readme = "README.md"
 requires-python = ">=3.10"
-# Dependances vraiment importees par le code source (pandas uniquement pour l'instant).
+# Dependances vraiment importees par le code source : pandas et numpy.
 dependencies = [
     "pandas>=2.2",
+    "numpy>=1.26",
 ]
 
 [project.optional-dependencies]

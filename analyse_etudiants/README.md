@@ -31,19 +31,21 @@ python -m pytest
 ## Exemple d'utilisation
 
 ```python
-from analyse_etudiants import charger_notes, taux_reussite, est_valide
+from analyse_etudiants import charger_notes, notes_evaluees, taux_reussite, est_valide
 
 notes = charger_notes("donnees")
-print(taux_reussite(notes["note_finale"]))   # 60.62 %
-print(est_valide(10.0))                      # True (seuil inclus)
+evaluees = notes_evaluees(notes)
+print(taux_reussite(evaluees["note_finale"]))   # 60.62 %
+print(est_valide(10.0))                         # True (seuil inclus)
 ```
 
 ## Dépendances
 
 - `pandas>=2.2` (runtime) — manipulation des tableaux de notes (DataFrame/Series).
+- `numpy>=1.26` (runtime) — calculs de la moyenne, de la médiane et de l'écart-type dans `resume_notes`.
 - `pytest>=8.0` (développement, groupe `dev`) — tests unitaires et d'intégration.
 
-Aucune bibliothèque hors Pandas/NumPy n'est requise à l'exécution. NumPy est utilisé par `resume_notes` (jalon 5, membre B) pour la médiane et l'écart-type ; il est déjà installé comme dépendance transitive de pandas.
+Les seules dépendances d'exécution sont Pandas et NumPy.
 
 ## Questions du jalon 6
 

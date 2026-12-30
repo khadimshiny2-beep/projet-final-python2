@@ -119,7 +119,7 @@ Règle : avant le commit de fin de jalon d'A, je lis son code et je pose au moin
 
 - [x] **Jalon 2** : relire `__init__.py` / `__all__` — rien d'utile n'est oublié, rien d'interne n'est exposé — relecture et questions dans `RETOUR_jalon2_vers_A.md`
 - [x] **Jalon 4** : relire les tests et la correction du défaut ; je dois pouvoir expliquer le défaut moi-même à la soutenance — relecture et question dans `RETOUR_jalon4_vers_A.md`
-- [ ] **Jalon 6** : relire `pyproject.toml` et `README.md` (nom, version justifiée, extras, dépendances, pytest en dev)
+- [x] **Jalon 6** : relire `pyproject.toml` et `README.md` (nom, version justifiée, extras, dépendances, pytest en dev) — relecture, points à corriger et questions dans `RETOUR_jalon6_vers_A.md`
 - [ ] Être prêt à expliquer les jalons 0, 2, 4, 6 à la soutenance
 
 ---

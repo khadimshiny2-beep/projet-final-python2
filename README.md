@@ -7,8 +7,8 @@ Analyse de notes d'étudiants : chargement des fichiers CSV (`donnees/`), calcul
 génération de rapports texte dans `sorties/`.
 
 **Membres du binôme :**
-- **A** : [Prénom A] [Nom A] (jalons 0, 2, 4, 6)
-- **B** : [Prénom B] [Nom B] (jalons 1, 3, 5, 7)
+- **A** : Khadim Gueye (jalons 0, 2, 4, 6)
+- **B** : Mame Binta Niang (jalons 1, 3, 5, 7)
 
 ---
 
@@ -39,11 +39,12 @@ python -m pytest
 ## Exemple d'utilisation
 
 ```python
-from analyse_etudiants import charger_notes, taux_reussite, est_valide
+from analyse_etudiants import charger_notes, notes_evaluees, taux_reussite, est_valide
 
 notes = charger_notes("donnees")
-print(taux_reussite(notes["note_finale"]))   # 60.62 %
-print(est_valide(10.0))                      # True (le seuil 10 est inclus)
+evaluees = notes_evaluees(notes)
+print(taux_reussite(evaluees["note_finale"]))   # 60.62 %
+print(est_valide(10.0))                         # True (le seuil 10 est inclus)
 ```
 
 Ou en ligne de commande depuis le dossier `analyse_etudiants/` :
@@ -63,7 +64,7 @@ Ce qui est exposé via `from analyse_etudiants import *` et `help()` :
 **Chargement :** `charger_cours`, `charger_etudiants`, `charger_notes`
 
 **Calculs :** `calculer_note_finale`, `est_valide`, `taux_reussite`, `notes_evaluees`,
-`resume_cours`, `resume_etudiants`, `resume_global`
+`resume_notes`, `meilleurs_etudiants`, `resume_cours`, `resume_etudiants`, `resume_global`
 
 **Rapports :** `executer`, `generer_rapports`
 
@@ -140,7 +141,7 @@ comptée comme un échec. Corrigé en `note >= SEUIL_VALIDATION`. Un test de non
 
 **Quelle différence entre nom de distribution et nom d'import ?**
 
-Le **nom de distribution** (`analyse-etudiants` sur PyPI/TestPyPI) est celui sous lequel le
+Le **nom de distribution** (`analyseur-de-notes-khadim-gueye-mame-binta-niang` sur PyPI/TestPyPI) est celui sous lequel le
 package est publié et installé par `pip`. Le **nom d'import** (`analyse_etudiants`) est celui
 utilisé dans le code Python (`from analyse_etudiants import ...`). Ils peuvent différer : la
 distribution utilise des tirets et est normalisée (minuscules), tandis que le module d'import
@@ -193,6 +194,8 @@ Règle : relecture croisée à chaque jalon avant le commit de fin de jalon de l
 ## Dépendances
 
 - `pandas>=2.2` (runtime) — manipulation des tableaux de notes.
+- `numpy>=1.26` (runtime) — calculs de la moyenne, de la médiane et de l'écart-type dans
+  `resume_notes` (jalon 5, membre B).
 - `pytest>=8.0` (développement, groupe `dev`) — tests.
-- Aucun package hors Pandas/NumPy n'est requis à l'exécution. NumPy est utilisé par
-  `resume_notes` (jalon 5, membre B) et arrive comme dépendance transitive de pandas.
+
+Les seules dépendances d'exécution sont Pandas et NumPy.
