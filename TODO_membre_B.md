@@ -9,8 +9,8 @@ Membres : [Prénom A] [Nom A] (A) et [Prénom B] [Nom B] (B) — **date limite :
 - [x] Un seul dépôt GitHub, ≥ 5 commits au total, chacun **sous son propre nom** (mes commits : jalons 1, 3, 5, 7)
 - [x] Relecture croisée à chaque jalon : avant le commit de fin de jalon de l'autre, lire son code et poser au moins une question
 - [ ] Savoir expliquer **toutes** les lignes du dépôt (y compris les jalons 0, 2, 4, 6 d'A) à la soutenance
-- [ ] Jalons dans l'ordre : chaque jalon commence **après** le commit du jalon précédent de l'autre
-- [ ] Interdits : modifier `donnees/`, versionner `.venv/`, `sorties/`, `dist/`, `.pypirc` ou le jeton TestPyPI
+- [x] Jalons dans l'ordre : chaque jalon commence **après** le commit du jalon précédent de l'autre
+- [x] Interdits : modifier `donnees/`, versionner `.venv/`, `sorties/`, `dist/`, `.pypirc` ou le jeton TestPyPI
 
 ## Calendrier
 
@@ -99,15 +99,18 @@ Le dépôt vient d'A (jalon 0). Sur **ma machine** — l'énoncé appelle ça ja
 
 ⏳ **Après le `pyproject.toml` d'A (jalon 6).**
 
-- [ ] `python -m pytest` vert → supprimer `dist/` → `python -m build` → `python -m twine check dist/*`
-- [ ] Créer un compte TestPyPI et un jeton, publier avec `python -m twine upload --repository testpypi dist/*`
-- [ ] **Relancer la même commande d'envoi et noter le message de refus**
-- [ ] S'assurer que `.pypirc` et le jeton restent hors du projet et hors Git
-- [ ] Créer `validation/` **hors du projet**, avec un environnement neuf
-- [ ] Installer le package depuis TestPyPI **avec `--no-deps`**, puis Pandas/NumPy depuis le vrai PyPI
-- [ ] Copier `demo.py` + `donnees/` dans `validation/` et lancer `python demo.py`
-- [ ] Vérifier la sortie attendue : `40` / `7` / `196` / `Moyenne générale : 10.87` / `Taux de réussite : 60.62 %`
-- [ ] Répondre : _pourquoi valider dans un environnement vierge et depuis un autre dossier ? Que faire si on découvre une erreur après publication ?_
+- [x] `python -m pytest` vert → supprimer `dist/` → `python -m build` → `python -m twine check dist/*` — 57 tests verts, roue + sdist construits, `twine check` : PASSED (après ajout de `numpy>=1.26` dans `pyproject.toml`)
+- [x] Créer un compte TestPyPI et un jeton, publier avec `python -m twine upload --repository testpypi dist/*` — publié en `0.1.0` : https://test.pypi.org/project/analyseur-de-notes-khadim-gueye-mame-binta-niang/0.1.0/
+- [x] **Relancer la même commande d'envoi et noter le message de refus** — `HTTPError: 400 Bad Request` ; message complet : `400 File already exists ('analyseur_de_notes_khadim_gueye_mame_binta_niang-0.1.0-py3-none-any.whl', with blake2_256 hash '...')`. Une première relance de l'archive identique avait reçu `200 OK` sans créer de nouvelle version ; après reconstruction (même contenu, horodatage différent), TestPyPI refuse bien le doublon.
+- [x] S'assurer que `.pypirc` et le jeton restent hors du projet et hors Git — `.pypirc` est dans `C:\Users\7maksacod\.pypirc` (hors dépôt), lu par twine sans être copié dans le projet ni commité ; `.pypirc` est dans `.gitignore`
+- [x] Créer `validation/` **hors du projet**, avec un environnement neuf — `C:\Users\7maksacod\validation_analyse_etudiants` avec un `.venv` Python 3.14.6 neuf
+- [x] Installer le package depuis TestPyPI **avec `--no-deps`**, puis Pandas/NumPy depuis le vrai PyPI — `analyseur-de-notes-khadim-gueye-mame-binta-niang 0.1.0` depuis TestPyPI, `pandas 3.1.2` et `numpy 2.6.0` depuis PyPI
+- [x] Copier `demo.py` + `donnees/` dans `validation/` et lancer `python demo.py` — module importé depuis `validation_analyse_etudiants\.venv\Lib\site-packages`, pas depuis le projet
+- [x] Vérifier la sortie attendue : `40` / `7` / `196` / `Moyenne générale : 10.87` / `Taux de réussite : 60.62 %` — sortie exacte obtenue
+- [x] Répondre : _pourquoi valider dans un environnement vierge et depuis un autre dossier ? Que faire si on découvre une erreur après publication ?_
+
+  - **Environnement vierge et autre dossier :** cela vérifie que le package est autonome (toutes ses dépendances sont déclarées, rien ne dépend de fichiers locaux du dépôt) et que l'installation depuis TestPyPI fonctionne pour un utilisateur extérieur. C'est aussi pour cela que l'installation se fait avec `--no-deps` puis les dépendances depuis PyPI : on prouve que le package ne dépend pas de l'environnement de développement.
+  - **Erreur après publication :** on ne supprime pas une version publiée (cela casserait les installations existantes) ; on corrige le code, on incrémente la version (patch ou plus selon la gravité) et on republie. Le détail des preuves est dans `COMPTE_RENDU_JALON7_publication.md`.
 
 **Point de contrôle :** page TestPyPI accessible, `demo.py` exécuté dans l'environnement vierge sans utiliser le dossier du projet.
 
@@ -119,7 +122,7 @@ Règle : avant le commit de fin de jalon d'A, je lis son code et je pose au moin
 
 - [x] **Jalon 2** : relire `__init__.py` / `__all__` — rien d'utile n'est oublié, rien d'interne n'est exposé — relecture et questions dans `RETOUR_jalon2_vers_A.md`
 - [x] **Jalon 4** : relire les tests et la correction du défaut ; je dois pouvoir expliquer le défaut moi-même à la soutenance — relecture et question dans `RETOUR_jalon4_vers_A.md`
-- [x] **Jalon 6** : relire `pyproject.toml` et `README.md` (nom, version justifiée, extras, dépendances, pytest en dev) — relecture, points à corriger et questions dans `RETOUR_jalon6_vers_A.md`
+- [x] **Jalon 6** : relire `pyproject.toml` et `README.md` (nom, version justifiée, extras, dépendances, pytest en dev) — relecture, points à corriger et questions dans `RETOUR_jalon6_vers_A.md` ; B a corrigé `numpy>=1.26`, les exemples et l'API dans les READMEs avant publication
 - [ ] Être prêt à expliquer les jalons 0, 2, 4, 6 à la soutenance
 
 ---

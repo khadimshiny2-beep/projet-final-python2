@@ -25,6 +25,13 @@ source .venv/bin/activate
 pip install -e analyse_etudiants/.[dev]
 ```
 
+Installation depuis TestPyPI (les dépendances `pandas` et `numpy` viennent de PyPI) :
+
+```bash
+pip install --no-deps --index-url https://test.pypi.org/simple/ analyseur-de-notes-khadim-gueye-mame-binta-niang==0.1.0
+pip install pandas numpy
+```
+
 > Le dossier `.venv/` ne doit pas être versionné (présent dans `.gitignore`).
 > Les dossiers `sorties/`, `dist/` et le fichier `.pypirc` ne doivent pas non plus être commités.
 
@@ -159,6 +166,21 @@ encore instable (pas de garantie de rétro-compatibilité), d'où le `0.x` de Se
 initial, tout peut changer).
 
 ### Jalon 7 — Publication (B)
+
+**Publication :** version `0.1.0` publiée sur TestPyPI :
+https://test.pypi.org/project/analyseur-de-notes-khadim-gueye-mame-binta-niang/0.1.0/
+
+**Validation dans un environnement vierge :** dossier séparé
+`C:\Users\7maksacod\validation_analyse_etudiants` (hors du dépôt), package installé depuis
+TestPyPI avec `--no-deps`, puis `pandas` et `numpy` depuis PyPI. `python demo.py` affiche :
+
+```text
+Étudiants : 40
+Cours : 7
+Notes : 196
+Moyenne générale : 10.87
+Taux de réussite : 60.62 %
+```
 
 **Pourquoi valider dans un environnement vierge et depuis un autre dossier ?**
 
